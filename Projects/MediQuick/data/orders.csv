@@ -1,0 +1,4 @@
+order_no,code,name,qty,unit_price,line_total
+2001,T02,Amoxicillin 250mg,3,85.0,255.0
+2002,T01,Paracetamol 500mg,25,25.0,625.0
+2002,T04,Citrizine 10mg,5,20.0,100.0

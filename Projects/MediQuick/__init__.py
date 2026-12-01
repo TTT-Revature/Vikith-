@@ -1,0 +1,1 @@
+"""MediQuick application package."""
