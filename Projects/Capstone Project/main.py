@@ -53,11 +53,11 @@ class Cart:
         current_quantity = self.items.get(medicine.code, 0)
         new_quantity = current_quantity + quantity
 
-        if new_quantity > medicine.stock:
-            raise InsufficientStockError(
-                f"Only {medicine.stock} units are available. "
-                f"You already have {current_quantity} in your cart."
-            )
+        # if new_quantity > medicine.stock:
+        #     raise InsufficientStockError(
+        #         f"Only {medicine.stock} units are available. "
+        #         f"You already have {current_quantity} in your cart."
+        #     )
 
         self.items[medicine.code] = new_quantity
 
@@ -343,7 +343,7 @@ class Pharmacy:
 
 def get_non_empty_input(prompt):
     while True:
-        value = input(prompt).strip()
+        value = input(prompt).strip().upper()
 
         if value:
             return value
@@ -524,8 +524,6 @@ def remove_medicine_menu(pharmacy):
     else:
         print("Removal cancelled.")
 
-
-# Displays the staff menu and processes staff choices.
 def staff_menu(pharmacy):
     while True:
         print("\n===== STAFF MENU =====")
@@ -563,8 +561,6 @@ def staff_menu(pharmacy):
         else:
             print("Invalid choice. Please choose from 1 to 7.")
 
-
-# Displays search results.
 def search_menu(pharmacy):
     print("\n===== SEARCH MEDICINE =====")
 
@@ -590,14 +586,10 @@ def search_menu(pharmacy):
             f"Stock: {stock_display} | Rx: {medicine.rx}"
         )
 
-
-# Displays all available medicines to customers.
 def customer_view_menu(pharmacy):
     print("\n===== MEDICINE MENU =====")
     pharmacy.display_medicines()
 
-
-# Adds medicine and quantity to a customer's cart.
 def add_to_cart_menu(pharmacy, cart):
     print("\n===== ADD TO CART =====")
 
@@ -643,7 +635,6 @@ def add_to_cart_menu(pharmacy, cart):
         print(error)
 
 
-# Displays the current cart.
 def view_cart_menu(pharmacy, cart):
     print("\n===== YOUR CART =====")
 
@@ -670,7 +661,6 @@ def view_cart_menu(pharmacy, cart):
     print(f"Grand Total: ₹{cart.calculate_total(pharmacy):.2f}")
 
 
-# Changes or removes an item from the cart.
 def manage_cart_menu(pharmacy, cart):
     if cart.is_empty():
         print("Your cart is empty.")
@@ -715,13 +705,11 @@ def manage_cart_menu(pharmacy, cart):
         print("Invalid choice.")
 
 
-# Prints the bill and places the order.
 def place_order_menu(pharmacy, cart):
     if cart.is_empty():
         print("Your cart is empty.")
         return
 
-    # Validate every cart item before changing stock.
     for code, quantity in cart.items.items():
         medicine = pharmacy.find_medicine(code)
 
@@ -735,7 +723,6 @@ def place_order_menu(pharmacy, cart):
 
     order_no = pharmacy.get_next_order_number()
 
-    # Reduce stock for all items.
     try:
         for code, quantity in cart.items.items():
             medicine = pharmacy.find_medicine(code)
@@ -776,7 +763,6 @@ def place_order_menu(pharmacy, cart):
     cart.clear()
 
 
-# Displays the customer menu.
 def customer_menu(pharmacy):
     cart = Cart()
 
@@ -786,8 +772,9 @@ def customer_menu(pharmacy):
         print("2. Search")
         print("3. Add to cart")
         print("4. View cart")
-        print("5. Place order")
-        print("6. Back")
+        print("5. Manage cart")
+        print("6. Place order")
+        print("7. Back")
 
         choice = get_integer("Enter choice: ")
 
@@ -804,16 +791,16 @@ def customer_menu(pharmacy):
             view_cart_menu(pharmacy, cart)
 
         elif choice == 5:
-            place_order_menu(pharmacy, cart)
+            manage_cart_menu(pharmacy, cart)
 
         elif choice == 6:
+            place_order_menu(pharmacy, cart)
+
+        elif choice == 7:
             break
 
         else:
-            print("Invalid choice. Please choose from 1 to 6.")
-
-
-
+            print("Invalid choice. Please choose from 1 to 7.")
 
 def main():
     pharmacy = Pharmacy()
@@ -839,7 +826,6 @@ def main():
 
         else:
             print("Invalid choice. Please choose from 1 to 3.")
-
 
 if __name__ == "__main__":
     main()
