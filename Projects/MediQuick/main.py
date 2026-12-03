@@ -1,7 +1,10 @@
 """Application entry point and dependency wiring."""
 
+import os
 import sys
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -17,14 +20,23 @@ from MediQuick.ui.input_helpers import get_integer
 from MediQuick.ui.staff_menu import staff_login, staff_menu
 
 
-STAFF_PASSWORD = "1234"
-
-
 def main() -> None:
     """Initialize repositories and services, then start the top-level menu."""
     base_dir = Path(__file__).resolve().parent
-    medicine_repository = MedicineRepository(base_dir / "data" / "medicines.csv")
-    order_repository = OrderRepository(base_dir / "data" / "orders.csv")
+    load_dotenv(base_dir / ".env")
+
+    staff_password = os.getenv("STAFF_PASSWORD")
+    if not staff_password:
+        raise RuntimeError(
+            "STAFF_PASSWORD must be set in the environment or project .env file."
+        )
+
+    data_dir = Path(os.getenv("MEDIQUICK_DATA_DIR", "data"))
+    if not data_dir.is_absolute():
+        data_dir = base_dir / data_dir
+
+    medicine_repository = MedicineRepository(data_dir / "medicines.csv")
+    order_repository = OrderRepository(data_dir / "orders.csv")
 
     inventory = InventoryService(medicine_repository)
     billing = BillingService()
@@ -37,7 +49,7 @@ def main() -> None:
         print("3. Exit")
         choice = get_integer("Enter choice: ")
         if choice == 1:
-            if staff_login(STAFF_PASSWORD):
+            if staff_login(staff_password):
                 staff_menu(inventory, sales)
         elif choice == 2:
             customer_menu(inventory, billing, sales)
