@@ -1,0 +1,659 @@
+# 46. Array Queries – `$elemMatch`, `$all`, `$size`
+
+## 1. Introduction to Array Queries in MongoDB
+
+In MongoDB, documents can contain arrays as field values. Array queries allow us to search, filter, and retrieve documents based on the elements present inside an array.
+
+MongoDB provides several operators to perform queries on array fields.
+
+The three important array query operators are:
+
+- `$elemMatch` – Matches documents where at least one array element satisfies all specified conditions.
+- `$all` – Matches documents where an array contains all specified elements.
+- `$size` – Matches documents where an array contains an exact number of elements.
+
+### Example Collection
+
+Consider a `students` collection:
+
+```javascript
+db.students.insertMany([
+    {
+        name: "Rahul",
+        age: 22,
+        skills: ["Java", "Python", "MongoDB"],
+        marks: [75, 85, 90]
+    },
+    {
+        name: "Priya",
+        age: 23,
+        skills: ["Python", "JavaScript"],
+        marks: [65, 70, 80]
+    },
+    {
+        name: "Arun",
+        age: 21,
+        skills: ["Java", "MongoDB", "SQL"],
+        marks: [80, 90, 95]
+    },
+    {
+        name: "Sneha",
+        age: 22,
+        skills: ["Python", "SQL"],
+        marks: [55, 65, 75]
+    }
+]);
+```
+
+---
+
+## 2. `$elemMatch` Operator
+
+### Definition
+
+The `$elemMatch` operator selects documents where at least one element in an array matches all the specified query conditions.
+
+It is particularly useful when working with arrays containing embedded documents or multiple conditions on array elements.
+
+### Syntax
+
+```javascript
+db.collection.find({
+    arrayField: {
+        $elemMatch: {
+            condition1: value1,
+            condition2: value2
+        }
+    }
+});
+```
+
+### Example 1: Using `$elemMatch` with Numeric Arrays
+
+Find students whose marks array contains at least one mark greater than 80.
+
+```javascript
+db.students.find({
+    marks: {
+        $elemMatch: {
+            $gt: 80
+        }
+    }
+});
+```
+
+**Explanation:**
+
+- `$elemMatch` checks individual elements inside the array.
+- `$gt: 80` checks whether an element is greater than 80.
+- A document is returned if at least one element satisfies the condition.
+
+### Example 2: Using `$elemMatch` with Embedded Documents
+
+Consider an `employees` collection:
+
+```javascript
+db.employees.insertMany([
+    {
+        name: "Rahul",
+        projects: [
+            { project: "A", duration: 6, status: "Completed" },
+            { project: "B", duration: 3, status: "Pending" }
+        ]
+    },
+    {
+        name: "Priya",
+        projects: [
+            { project: "C", duration: 8, status: "Completed" },
+            { project: "D", duration: 2, status: "Pending" }
+        ]
+    },
+    {
+        name: "Arun",
+        projects: [
+            { project: "E", duration: 4, status: "Completed" }
+        ]
+    }
+]);
+```
+
+Find employees who have at least one project with a duration greater than 5 months and status equal to Completed.
+
+```javascript
+db.employees.find({
+    projects: {
+        $elemMatch: {
+            duration: { $gt: 5 },
+            status: "Completed"
+        }
+    }
+});
+```
+
+**Explanation:**
+
+Both conditions must be satisfied by the same project element.
+
+- Duration must be greater than 5.
+- Status must be Completed.
+
+Rahul and Priya will be returned.
+
+### Example 3: Multiple Conditions on the Same Array Element
+
+```javascript
+db.students.find({
+    marks: {
+        $elemMatch: {
+            $gte: 70,
+            $lte: 90
+        }
+    }
+});
+```
+
+**Explanation:**
+
+Finds students having at least one mark between 70 and 90, inclusive.
+
+### Example 4: `$elemMatch` with Multiple Fields
+
+```javascript
+db.employees.find({
+    projects: {
+        $elemMatch: {
+            project: "A",
+            duration: { $gte: 5 }
+        }
+    }
+});
+```
+
+Finds employees having a single project whose name is A and duration is at least 5.
+
+### Important Difference: `$elemMatch` vs Without `$elemMatch`
+
+Consider this query:
+
+```javascript
+db.students.find({
+    marks: {
+        $gt: 80,
+        $lt: 70
+    }
+});
+```
+
+MongoDB can satisfy these conditions using different elements of the array.
+
+For example, an array containing `[65, 90]` can match because one element is below 70 and another is above 80.
+
+Using `$elemMatch`:
+
+```javascript
+db.students.find({
+    marks: {
+        $elemMatch: {
+            $gt: 80,
+            $lt: 70
+        }
+    }
+});
+```
+
+This will not match because a single numeric element cannot be both greater than 80 and less than 70.
+
+**Key Point:** `$elemMatch` ensures that all specified conditions are satisfied by the same array element.
+
+---
+
+## 3. `$all` Operator
+
+### Definition
+
+The `$all` operator selects documents where an array contains all the specified elements.
+
+The array may contain additional elements. The order of elements does not matter.
+
+### Syntax
+
+```javascript
+db.collection.find({
+    arrayField: {
+        $all: [value1, value2, value3]
+    }
+});
+```
+
+### Example 1: Find Students with Multiple Skills
+
+Find students who have both Java and MongoDB skills.
+
+```javascript
+db.students.find({
+    skills: {
+        $all: ["Java", "MongoDB"]
+    }
+});
+```
+
+**Explanation:**
+
+- The array must contain Java.
+- The array must also contain MongoDB.
+- Additional skills are allowed.
+- The order does not matter.
+
+Rahul and Arun will be returned.
+
+### Example 2: Find Documents Containing Three Elements
+
+```javascript
+db.students.find({
+    skills: {
+        $all: ["Java", "Python", "MongoDB"]
+    }
+});
+```
+
+Finds students whose skills array contains all three specified skills.
+
+### Example 3: Using `$all` with Numeric Arrays
+
+```javascript
+db.students.find({
+    marks: {
+        $all: [75, 85]
+    }
+});
+```
+
+Finds students whose marks array contains both 75 and 85.
+
+### Example 4: Using `$all` with Embedded Documents
+
+Consider this collection:
+
+```javascript
+db.products.insertMany([
+    {
+        name: "Laptop",
+        features: [
+            { name: "RAM", value: "16GB" },
+            { name: "Storage", value: "512GB SSD" }
+        ]
+    },
+    {
+        name: "Desktop",
+        features: [
+            { name: "RAM", value: "8GB" },
+            { name: "Storage", value: "1TB HDD" }
+        ]
+    }
+]);
+```
+
+Find products containing both specified feature documents.
+
+```javascript
+db.products.find({
+    features: {
+        $all: [
+            { $elemMatch: { name: "RAM", value: "16GB" } },
+            { $elemMatch: { name: "Storage", value: "512GB SSD" } }
+        ]
+    }
+});
+```
+
+**Explanation:**
+
+- The first `$elemMatch` checks for RAM with a value of 16GB.
+- The second `$elemMatch` checks for Storage with a value of 512GB SSD.
+- `$all` requires both conditions to be represented in the array.
+
+### Important Points about `$all`
+
+1. All specified values must exist in the array.
+2. Additional array elements are allowed.
+3. Element order does not matter.
+4. `$all` does not require the array to contain only the specified values.
+5. `$all` is useful for filtering documents based on multiple required tags, skills, categories, or features.
+
+---
+
+## 4. `$size` Operator
+
+### Definition
+
+The `$size` operator matches documents where an array contains an exact number of elements.
+
+It is useful when we want to filter documents based on the length of an array.
+
+### Syntax
+
+```javascript
+db.collection.find({
+    arrayField: {
+        $size: number
+    }
+});
+```
+
+### Example 1: Find Students with Exactly Three Skills
+
+```javascript
+db.students.find({
+    skills: {
+        $size: 3
+    }
+});
+```
+
+Finds students whose skills array contains exactly three elements.
+
+Rahul and Arun will be returned.
+
+### Example 2: Find Students with Exactly Two Skills
+
+```javascript
+db.students.find({
+    skills: {
+        $size: 2
+    }
+});
+```
+
+Finds students whose skills array contains exactly two elements.
+
+Priya and Sneha will be returned.
+
+### Example 3: Find Students with Exactly Three Marks
+
+```javascript
+db.students.find({
+    marks: {
+        $size: 3
+    }
+});
+```
+
+Finds students whose marks array contains exactly three elements.
+
+### Example 4: Using `$size` with Empty Arrays
+
+```javascript
+db.students.find({
+    skills: {
+        $size: 0
+    }
+});
+```
+
+Finds documents where the skills array is empty.
+
+### Important Limitation of `$size`
+
+The `$size` operator supports exact array length matching. It does not directly support comparison operators such as `$gt`, `$lt`, or `$gte`.
+
+**Incorrect approach:**
+
+```javascript
+db.students.find({
+    skills: {
+        $size: {
+            $gt: 2
+        }
+    }
+});
+```
+
+This is not supported.
+
+**Alternative: Using Aggregation**
+
+To find students having more than two skills:
+
+```javascript
+db.students.aggregate([
+    {
+        $match: {
+            $expr: {
+                $gt: [
+                    { $size: "$skills" },
+                    2
+                ]
+            }
+        }
+    }
+]);
+```
+
+**Explanation:**
+
+- `$expr` allows aggregation expressions inside a query condition.
+- `$size` calculates the number of elements in the skills array.
+- `$gt` checks whether the array length is greater than 2.
+- `$match` returns documents satisfying the condition.
+
+Note: This aggregation expression assumes that `skills` exists and contains an array.
+
+---
+
+## 5. Difference Between `$elemMatch`, `$all`, and `$size`
+
+| Operator | Purpose | Example |
+|---|---|---|
+| `$elemMatch` | Matches an array element satisfying specified conditions | `$elemMatch: { $gt: 80 }` |
+| `$all` | Checks whether all specified elements exist in an array | `$all: ["Java", "Python"]` |
+| `$size` | Matches an array with an exact number of elements | `$size: 3` |
+
+### Practical Differences
+
+**1. `$elemMatch`**
+
+```javascript
+db.students.find({
+    marks: {
+        $elemMatch: {
+            $gt: 80
+        }
+    }
+});
+```
+
+Checks whether at least one mark is greater than 80.
+
+**2. `$all`**
+
+```javascript
+db.students.find({
+    skills: {
+        $all: ["Java", "Python"]
+    }
+});
+```
+
+Checks whether both Java and Python exist in the skills array.
+
+**3. `$size`**
+
+```javascript
+db.students.find({
+    skills: {
+        $size: 3
+    }
+});
+```
+
+Checks whether the skills array contains exactly three elements.
+
+---
+
+## 6. Combining Array Query Operators
+
+MongoDB allows us to combine array operators with other query operators.
+
+### Example 1: `$all` with `$size`
+
+Find students who have exactly three skills, including Java and Python.
+
+```javascript
+db.students.find({
+    skills: {
+        $all: ["Java", "Python"],
+        $size: 3
+    }
+});
+```
+
+### Example 2: `$elemMatch` with Other Conditions
+
+Find students whose age is greater than 20 and who have at least one mark greater than 85.
+
+```javascript
+db.students.find({
+    age: {
+        $gt: 20
+    },
+    marks: {
+        $elemMatch: {
+            $gt: 85
+        }
+    }
+});
+```
+
+### Example 3: `$all` with `$in` Concept
+
+Find students having either Java or Python.
+
+```javascript
+db.students.find({
+    skills: {
+        $in: ["Java", "Python"]
+    }
+});
+```
+
+**Important Difference:**
+
+- `$all` requires every specified value to exist.
+- `$in` requires at least one specified value to match.
+
+### Example 4: `$elemMatch` with Projection
+
+Return only the first matching array element using `$` positional projection.
+
+```javascript
+db.students.find(
+    {
+        marks: {
+            $elemMatch: {
+                $gt: 85
+            }
+        }
+    },
+    {
+        name: 1,
+        marks: {
+            $elemMatch: {
+                $gt: 85
+            }
+        }
+    }
+);
+```
+
+This returns the student's name and the first matching mark element.
+
+---
+
+## 7. Performance Considerations
+
+Array queries can affect query performance, especially when collections contain large arrays.
+
+### 1. Indexing Array Fields
+
+MongoDB automatically creates a Multikey Index when an index is created on an array field.
+
+Example:
+
+```javascript
+db.students.createIndex({
+    skills: 1
+});
+```
+
+This index can help queries that search for values inside the skills array.
+
+### 2. Indexing Embedded Document Fields
+
+Example:
+
+```javascript
+db.employees.createIndex({
+    "projects.duration": 1
+});
+```
+
+This creates an index on the duration field inside the projects array.
+
+### 3. Using explain()
+
+Use `explain()` to understand how MongoDB executes a query.
+
+```javascript
+db.students.find({
+    skills: {
+        $all: ["Java", "MongoDB"]
+    }
+}).explain("executionStats");
+```
+
+It provides information about:
+
+- Query execution plan.
+- Index usage.
+- Documents examined.
+- Keys examined.
+- Execution time.
+
+### 4. Avoid Unnecessarily Large Arrays
+
+Very large arrays can increase document size and make updates and queries more expensive.
+
+Choose an appropriate schema design based on how the application accesses the data.
+
+---
+
+## 8. Important Points to Remember
+
+1. `$elemMatch` checks whether at least one array element satisfies all specified conditions.
+2. `$all` checks whether an array contains every specified element.
+3. `$size` matches an array with an exact number of elements.
+4. `$elemMatch` is particularly useful for arrays of embedded documents.
+5. `$all` does not require elements to appear in a particular order.
+6. `$size` does not directly support `$gt`, `$lt`, or `$gte`.
+7. `$in` matches at least one of the specified values, whereas `$all` requires all specified values.
+8. MongoDB creates Multikey Indexes for indexed array fields.
+9. `$expr` with aggregation `$size` can be used to compare array lengths.
+10. Array queries are commonly used in applications involving skills, tags, categories, product features, marks, and user preferences.
+
+---
+
+## 9. Quick Revision
+
+| Operator | Meaning | Common Use Case |
+|---|---|---|
+| `$elemMatch` | Match conditions within the same array element | Find projects with duration greater than 5 and completed status |
+| `$all` | Match all specified array values | Find students with Java and MongoDB skills |
+| `$size` | Match exact array length | Find students with exactly 3 skills |
+| `$in` | Match at least one specified value | Find students with Java or Python |
+| `$expr` | Use aggregation expressions in query conditions | Find documents with more than 2 array elements |
+
+**Final Summary:**
+
+- Use `$elemMatch` when multiple conditions must match the same array element.
+- Use `$all` when every specified value must be present in an array.
+- Use `$size` when you need to match an array based on its exact length.
