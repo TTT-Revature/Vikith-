@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub - Course Catalog</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold fs-3 text-primary"
+               href="#">
+                LearnHub
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <ul class="navbar-nav ms-auto gap-lg-3">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#courses">
+                            Courses
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categories">
+                            Categories
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">
+                            About
+                        </a>
+                    </li>
+
+                </ul>
+
+                <div class="ms-lg-3 mt-3 mt-lg-0">
+                    <a href="#" class="btn btn-primary">
+                        Login
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero-section py-5">
+
+        <div class="container">
+
+            <div class="row align-items-center g-4">
+
+                <div class="col-12 col-lg-7">
+
+                    <span class="badge text-bg-primary mb-3">
+                        Learn. Practice. Grow.
+                    </span>
+
+                    <h1 class="display-4 fw-bold mb-3">
+                        Learn New Skills.
+                        Build Your Future.
+                    </h1>
+
+                    <p class="lead text-secondary mb-4">
+                        Discover practical courses designed
+                        to help you improve your technical
+                        skills and advance your career.
+                    </p>
+
+                    <a href="#courses"
+                       class="btn btn-primary btn-lg">
+                        Explore Courses
+                    </a>
+
+                </div>
+
+                <div class="col-12 col-lg-5">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900"
+                        class="img-fluid rounded-4 shadow"
+                        alt="Students learning together">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH SECTION -->
+    <section class="container py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-12 col-md-8 col-lg-6">
+
+                <h2 class="text-center fw-bold mb-3">
+                    Find Your Course
+                </h2>
+
+                <div class="input-group">
+
+                    <input
+                        type="search"
+                        class="form-control"
+                        placeholder="Search courses..."
+                        aria-label="Search courses">
+
+                    <button class="btn btn-primary">
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+    <section class="container pb-5" id="categories">
+
+        <h2 class="fw-bold mb-4">
+            Browse Categories
+        </h2>
+
+        <div class="row g-3">
+
+            <div class="col-6 col-md-3">
+                <div class="category-box text-center p-4">
+                    <h5>Programming</h5>
+                    <p class="text-secondary mb-0">
+                        12 Courses
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="category-box text-center p-4">
+                    <h5>Web Development</h5>
+                    <p class="text-secondary mb-0">
+                        8 Courses
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="category-box text-center p-4">
+                    <h5>Database</h5>
+                    <p class="text-secondary mb-0">
+                        6 Courses
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="category-box text-center p-4">
+                    <h5>Data Science</h5>
+                    <p class="text-secondary mb-0">
+                        10 Courses
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COURSE CATALOG -->
+    <section class="container py-5" id="courses">
+
+        <div class="d-flex flex-column flex-md-row
+                    justify-content-between align-items-md-center
+                    gap-3 mb-4">
+
+            <div>
+                <h2 class="fw-bold mb-1">
+                    Popular Courses
+                </h2>
+
+                <p class="text-secondary mb-0">
+                    Explore our most popular courses.
+                </p>
+            </div>
+
+            <a href="#" class="btn btn-outline-primary">
+                View All Courses
+            </a>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- COURSE 1 -->
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card course-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800"
+                        class="card-img-top course-image"
+                        alt="Java programming">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <span class="badge text-bg-primary mb-2">
+                            Programming
+                        </span>
+
+                        <h5 class="card-title fw-bold">
+                            Java Programming
+                        </h5>
+
+                        <p class="card-text text-secondary">
+                            Learn Java fundamentals, OOP,
+                            collections and exception handling.
+                        </p>
+
+                        <div class="d-flex justify-content-between
+                                    text-secondary small mb-3">
+
+                            <span>8 Weeks</span>
+                            <span>Beginner</span>
+
+                        </div>
+
+                        <div class="mt-auto d-flex
+                                    justify-content-between
+                                    align-items-center">
+
+                            <h5 class="fw-bold mb-0">
+                                ₹1,499
+                            </h5>
+
+                            <a href="#" class="btn btn-primary btn-sm">
+                                Enroll Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- COURSE 2 -->
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card course-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800"
+                        class="card-img-top course-image"
+                        alt="Python programming">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <span class="badge text-bg-success mb-2">
+                            Programming
+                        </span>
+
+                        <h5 class="card-title fw-bold">
+                            Python Development
+                        </h5>
+
+                        <p class="card-text text-secondary">
+                            Learn Python, functions, data
+                            structures and practical projects.
+                        </p>
+
+                        <div class="d-flex justify-content-between
+                                    text-secondary small mb-3">
+
+                            <span>6 Weeks</span>
+                            <span>Beginner</span>
+
+                        </div>
+
+                        <div class="mt-auto d-flex
+                                    justify-content-between
+                                    align-items-center">
+
+                            <h5 class="fw-bold mb-0">
+                                ₹1,299
+                            </h5>
+
+                            <a href="#" class="btn btn-primary btn-sm">
+                                Enroll Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- COURSE 3 -->
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card course-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800"
+                        class="card-img-top course-image"
+                        alt="React development">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <span class="badge text-bg-info mb-2">
+                            Web Development
+                        </span>
+
+                        <h5 class="card-title fw-bold">
+                            React Development
+                        </h5>
+
+                        <p class="card-text text-secondary">
+                            Build modern user interfaces using
+                            React components and hooks.
+                        </p>
+
+                        <div class="d-flex justify-content-between
+                                    text-secondary small mb-3">
+
+                            <span>7 Weeks</span>
+                            <span>Intermediate</span>
+
+                        </div>
+
+                        <div class="mt-auto d-flex
+                                    justify-content-between
+                                    align-items-center">
+
+                            <h5 class="fw-bold mb-0">
+                                ₹1,799
+                            </h5>
+
+                            <a href="#" class="btn btn-primary btn-sm">
+                                Enroll Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- COURSE 4 -->
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card course-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=800"
+                        class="card-img-top course-image"
+                        alt="Database management">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <span class="badge text-bg-warning mb-2">
+                            Database
+                        </span>
+
+                        <h5 class="card-title fw-bold">
+                            SQL & Database
+                        </h5>
+
+                        <p class="card-text text-secondary">
+                            Understand SQL queries, joins,
+                            relationships and database design.
+                        </p>
+
+                        <div class="d-flex justify-content-between
+                                    text-secondary small mb-3">
+
+                            <span>4 Weeks</span>
+                            <span>Beginner</span>
+
+                        </div>
+
+                        <div class="mt-auto d-flex
+                                    justify-content-between
+                                    align-items-center">
+
+                            <h5 class="fw-bold mb-0">
+                                ₹999
+                            </h5>
+
+                            <a href="#" class="btn btn-primary btn-sm">
+                                Enroll Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- COURSE 5 -->
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card course-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800"
+                        class="card-img-top course-image"
+                        alt="Data analytics">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <span class="badge text-bg-danger mb-2">
+                            Data Science
+                        </span>
+
+                        <h5 class="card-title fw-bold">
+                            Data Analytics
+                        </h5>
+
+                        <p class="card-text text-secondary">
+                            Learn data analysis, visualization
+                            and Python-based analytics.
+                        </p>
+
+                        <div class="d-flex justify-content-between
+                                    text-secondary small mb-3">
+
+                            <span>8 Weeks</span>
+                            <span>Intermediate</span>
+
+                        </div>
+
+                        <div class="mt-auto d-flex
+                                    justify-content-between
+                                    align-items-center">
+
+                            <h5 class="fw-bold mb-0">
+                                ₹1,999
+                            </h5>
+
+                            <a href="#" class="btn btn-primary btn-sm">
+                                Enroll Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- COURSE 6 -->
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card course-card h-100">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800"
+                        class="card-img-top course-image"
+                        alt="Full stack development">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <span class="badge text-bg-primary mb-2">
+                            Web Development
+                        </span>
+
+                        <h5 class="card-title fw-bold">
+                            Full Stack Development
+                        </h5>
+
+                        <p class="card-text text-secondary">
+                            Learn frontend, backend, APIs
+                            and database integration.
+                        </p>
+
+                        <div class="d-flex justify-content-between
+                                    text-secondary small mb-3">
+
+                            <span>12 Weeks</span>
+                            <span>Advanced</span>
+
+                        </div>
+
+                        <div class="mt-auto d-flex
+                                    justify-content-between
+                                    align-items-center">
+
+                            <h5 class="fw-bold mb-0">
+                                ₹2,499
+                            </h5>
+
+                            <a href="#" class="btn btn-primary btn-sm">
+                                Enroll Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="bg-light py-5" id="about">
+
+        <div class="container text-center">
+
+            <h2 class="fw-bold mb-3">
+                Start Learning Today
+            </h2>
+
+            <p class="text-secondary mb-4">
+                Choose your course and start developing
+                valuable skills for your future.
+            </p>
+
+            <a href="#courses" class="btn btn-primary btn-lg">
+                Browse Courses
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white py-4">
+
+        <div class="container">
+
+            <div class="row align-items-center g-3">
+
+                <div class="col-12 col-md-6">
+                    <h5 class="fw-bold">LearnHub</h5>
+                    <p class="text-white-50 mb-0">
+                        Learn skills. Build your future.
+                    </p>
+                </div>
+
+                <div class="col-12 col-md-6 text-md-end">
+                    <p class="text-white-50 mb-0">
+                        © 2026 LearnHub. All rights reserved.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap JS -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>
