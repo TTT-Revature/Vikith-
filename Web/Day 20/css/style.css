@@ -1,0 +1,55 @@
+
+/* GENERAL */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+}
+
+/* HERO SECTION */
+.hero-section {
+    background-color: #f4f7ff;
+}
+
+/* CATEGORY BOXES */
+.category-box {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.category-box:hover {
+    background-color: #eaf0ff;
+    transform: translateY(-4px);
+}
+
+/* COURSE CARDS */
+.course-card {
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* COURSE IMAGES */
+.course-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+@media (max-width: 576px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .course-image {
+        height: 180px;
+    }
+}
