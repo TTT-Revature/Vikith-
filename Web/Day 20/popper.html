@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Popper Practical Demo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="p-5">
+
+    <h3>Popper.js Practical Demo</h3>
+
+    <!-- Dropdown -->
+    <div class="dropdown position-fixed bottom-0 start-0 m-3">
+        <button class="btn btn-primary dropdown-toggle"
+                data-bs-toggle="dropdown">
+            Open Dropdown
+        </button>
+
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Profile</a></li>
+            <li><a class="dropdown-item" href="#">Settings</a></li>
+            <li><a class="dropdown-item" href="#">Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Tooltip -->
+    <button class="btn btn-success mt-3"
+            data-bs-toggle="tooltip"
+            data-bs-placement="right"
+            data-bs-title="Popper positions this tooltip!">
+        Hover over me
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Initialize tooltip
+        document.querySelectorAll('[data-bs-toggle="tooltip"]')
+            .forEach(element => {
+                new bootstrap.Tooltip(element);
+            });
+    </script>
+
+</body>
+</html>
