@@ -1,0 +1,9 @@
+student_id,name,batch,python,sql,mongodb 
+S01,Harini,B1,78,85,90 
+S02,Vikram,B1,45,38,52 
+S03,Fathima,B2,92,88,95 
+S04,Rahul,B2,67,,70 
+S05,Kavya,B1,88,91,79 
+S06,Suresh,B2,35,42,30 
+S07,Nisha,B1,72,64,abc 
+S08,Gokul,B2,81,77,85 
