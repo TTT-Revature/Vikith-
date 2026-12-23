@@ -51,7 +51,9 @@ const renderCart = () => {
     <p class="checkout-note">Checkout is a UI demo only; no payment will be collected.</p>`;
   summary.querySelector(".subtotal").textContent = formatINR(total);
   summary.querySelector(".total").textContent = formatINR(total);
-  summary.querySelector("button").addEventListener("click", () => window.alert("Thanks for shopping with Shoply! Checkout is not connected in this demo."));
+  summary.querySelector("button").addEventListener("click", () => {
+    window.location.href = "./checkout.html";
+  });
   layout.append(list, summary);
   container.append(layout);
 };

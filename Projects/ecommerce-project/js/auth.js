@@ -15,6 +15,13 @@ const showMessage = (text, success = false) => {
   message.classList.toggle("is-success", success);
 };
 
+const getLoginRedirect = () => {
+  const nextPage = new URLSearchParams(window.location.search).get("next");
+  if (nextPage === "checkout-review") return "./checkout.html?review=1";
+  if (nextPage === "checkout") return "./checkout.html";
+  return "../index.html";
+};
+
 const hashPassword = async (password) => {
   if (!globalThis.crypto?.subtle) {
     throw new Error("Secure password hashing is unavailable in this browser context. Open this site via localhost.");
@@ -72,7 +79,7 @@ if (registerForm) {
 const loginForm = document.querySelector("#login-form");
 if (loginForm) {
   if (getSession()) {
-    window.location.href = "../index.html";
+    window.location.href = getLoginRedirect();
   }
 
   loginForm.addEventListener("submit", async (event) => {
@@ -91,7 +98,7 @@ if (loginForm) {
       saveSession(session, username);
       showMessage("You're signed in. Taking you back to the shop…", true);
       window.setTimeout(() => {
-        window.location.href = "../index.html";
+        window.location.href = getLoginRedirect();
       }, 800);
     } catch (error) {
       const errorMessage = error.status === 401
