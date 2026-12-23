@@ -105,7 +105,52 @@ remediation = [
     or student.grade == "F"
 ]
 
-print("\nStudents Needing Remediation:")
+print("\n   Students Needing Remediation:")
 
 for name in remediation:
     print(name)
+
+
+
+
+
+
+sortedStud = students.copy()
+for i in range(len(sortedStud)):
+    for j in range(i+1,len(sortedStud)):
+        if sortedStud[i].percentage < sortedStud[j].percentage:
+            sortedStud[i],sortedStud[j] = sortedStud[j],sortedStud[i]
+
+for i in range(3):
+    sortedStud[i].display()
+
+
+
+with open("results.csv", "w", newline="") as file:
+
+    fieldnames = [
+        "student_id",
+        "name",
+        "batch",
+        "total",
+        "percentage",
+        "grade",
+        "rank"
+    ]
+
+    writer = csv.DictWriter(file, fieldnames=fieldnames)
+    writer.writeheader()
+    
+    for rank, student in enumerate(sortedStud, start=1):
+        writer.writerow({
+            "student_id": student.student_id,
+            "name": student.name,
+            "batch": student.batch,
+            "total": student.total,
+            "percentage": round(student.percentage, 2),
+            "grade": student.grade,
+            "rank": rank
+        })
+
+
+print("\nresults.csv generated successfully!")

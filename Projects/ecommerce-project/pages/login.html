@@ -13,13 +13,29 @@
   <div id="site-header"></div>
   <main class="container auth-page">
     <section class="auth-card">
-      <p class="eyebrow">Welcome back</p><h1>Sign in to Shoply</h1>
-      <p class="muted-copy">Use your Fake Store demo account or a locally registered demo account.</p>
+      <p class="eyebrow">Welcome back</p>
+      <h1>Sign in to Shoply</h1>
+      <p class="muted-copy">Sign in with a Fake Store demo account. Local accounts cannot sign in.</p>
       <form id="login-form" novalidate>
         <label class="form-label" for="username">Username</label>
-        <input class="form-control mb-3" id="username" name="username" autocomplete="username" required minlength="3">
+        <input
+          class="form-control mb-3"
+          id="username"
+          name="username"
+          autocomplete="username"
+          required
+          minlength="3"
+        >
         <label class="form-label" for="password">Password</label>
-        <input class="form-control mb-3" id="password" name="password" type="password" autocomplete="current-password" required minlength="4">
+        <input
+          class="form-control mb-3"
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+          minlength="4"
+        >
         <div id="auth-message" class="form-message" role="status" aria-live="polite"></div>
         <button id="login-button" class="btn btn-primary w-100 mt-2" type="submit">Sign in</button>
       </form>

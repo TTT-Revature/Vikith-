@@ -1,6 +1,6 @@
 import { getCategories, getProducts } from "./api.js";
-import { addToCart } from "./cart.js";
-import { formatINR } from "./currency.js";
+import { createProductCard } from "./components/product-card.js";
+import { filterAndSortProducts } from "./product-filter.js";
 import "./common.js";
 
 const grid = document.querySelector("#products-grid");
@@ -12,48 +12,13 @@ const sortSelect = document.querySelector("#sort-filter");
 const params = new URLSearchParams(window.location.search);
 let allProducts = [];
 
-const createCard = (product) => {
-  const col = document.createElement("div");
-  col.className = "col-12 col-sm-6 col-lg-4 col-xl-3";
-  col.innerHTML = `
-    <article class="product-card">
-      <a class="product-image-wrap" aria-label="View product details"><img class="product-image" loading="lazy"></a>
-      <div class="product-info">
-        <div class="product-category"></div><h2 class="product-title"></h2>
-        <div class="d-flex align-items-center justify-content-between"><span class="product-price"></span><span class="product-rating"></span></div>
-        <div class="product-actions"><a class="btn btn-outline-success btn-sm">Details</a><button class="btn btn-primary btn-sm" type="button">Add to cart</button></div>
-      </div>
-    </article>`;
-  const detailsUrl = `./product-details.html?id=${encodeURIComponent(product.id)}`;
-  const image = col.querySelector("img");
-  image.src = product.image;
-  image.alt = product.title;
-  col.querySelector(".product-image-wrap").href = detailsUrl;
-  col.querySelector(".product-category").textContent = product.category;
-  col.querySelector(".product-title").textContent = product.title;
-  col.querySelector(".product-price").textContent = formatINR(product.price);
-  col.querySelector(".product-rating").textContent = `★ ${Number(product.rating?.rate || 0).toFixed(1)}`;
-  col.querySelector(".product-rating").setAttribute("aria-label", `Rated ${Number(product.rating?.rate || 0).toFixed(1)} out of 5`);
-  col.querySelector(".product-actions a").href = detailsUrl;
-  col.querySelector("button").addEventListener("click", (event) => {
-    addToCart(product);
-    event.currentTarget.textContent = "Added!";
-    window.setTimeout(() => { event.currentTarget.textContent = "Add to cart"; }, 1000);
-  });
-  return col;
-};
-
 const renderProducts = () => {
-  const query = searchInput.value.trim().toLowerCase();
-  const category = categorySelect.value;
-  let matches = allProducts.filter((product) => {
-    const matchesText = `${product.title} ${product.description} ${product.category}`.toLowerCase().includes(query);
-    return matchesText && (!category || product.category === category);
-  });
-
-  if (sortSelect.value === "price-ascending") matches.sort((a, b) => Number(a.price) - Number(b.price));
-  if (sortSelect.value === "price-descending") matches.sort((a, b) => Number(b.price) - Number(a.price));
-  if (sortSelect.value === "rating") matches.sort((a, b) => Number(b.rating?.rate || 0) - Number(a.rating?.rate || 0));
+  const matches = filterAndSortProducts(
+    allProducts,
+    searchInput.value,
+    categorySelect.value,
+    sortSelect.value
+  );
 
   grid.innerHTML = "";
   count.textContent = `${matches.length} ${matches.length === 1 ? "product" : "products"}`;
@@ -66,7 +31,16 @@ const renderProducts = () => {
     return;
   }
   status.textContent = "";
-  matches.forEach((product) => grid.append(createCard(product)));
+  matches.forEach((product) => {
+    const card = createProductCard(product, {
+      columnClass: "col-12 col-sm-6 col-lg-4 col-xl-3",
+      detailsUrl: `./product-details.html?id=${encodeURIComponent(product.id)}`,
+      headingTag: "h2",
+      addedLabel: "Added!",
+      resetDelay: 1000
+    });
+    grid.append(card);
+  });
 };
 
 const loadProducts = async () => {

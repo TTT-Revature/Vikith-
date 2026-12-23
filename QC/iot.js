@@ -151,3 +151,157 @@ db.readings.aggregate([
         }
     }
 ]);
+
+
+
+
+
+
+db.readings.aggregate([
+    {
+        $match: {
+            temp_c: { $ne: null }
+        }
+    },
+    {
+        $group: {
+            _id: {
+                sensor: "$sensor_id",
+                hour: {
+                    $dateTrunc: {
+                        date: "$ts",
+                        unit: "hour"
+                    }
+                }
+            },
+            avg_temp: { $avg: "$temp_c" },
+            min_temp: { $min: "$temp_c" },
+            max_temp: { $max: "$temp_c" }
+        }
+    },
+    {
+        $sort: {
+            "_id.sensor": 1,
+            "_id.hour": 1
+        }
+    }
+])
+
+
+
+
+
+db.readings.aggregate([
+    {
+        $lookup: {
+            from: "thresholds",
+            localField: "sensor_id",
+            foreignField: "sensor_id",
+            as: "threshold"
+        }
+    },
+    {
+        $unwind: "$threshold"
+    },
+    {
+        $match: {
+            $expr: {
+                $or: [
+                    { $gt: ["$temp_c", "$threshold.max_temp"] },
+                    { $gt: ["$humidity", "$threshold.max_humidity"] }
+                ]
+            }
+        }
+    },
+    {
+        $addFields: {
+            crossed_limit: {
+                $switch: {
+                    branches: [
+                        {
+                            case: {
+                                $and: [
+                                    { $gt: ["$temp_c", "$threshold.max_temp"] },
+                                    { $gt: ["$humidity", "$threshold.max_humidity"] }
+                                ]
+                            },
+                            then: "Temperature and Humidity"
+                        },
+                        {
+                            case: {
+                                $gt: ["$temp_c", "$threshold.max_temp"]
+                            },
+                            then: "Temperature"
+                        },
+                        {
+                            case: {
+                                $gt: ["$humidity", "$threshold.max_humidity"]
+                            },
+                            then: "Humidity"
+                        }
+                    ],
+                    default: "No limit crossed"
+                }
+            }
+        }
+    }
+])
+
+
+
+
+
+
+
+
+db.readings.aggregate([
+    {
+        $lookup: {
+            from: "thresholds",
+            localField: "sensor_id",
+            foreignField: "sensor_id",
+            as: "threshold"
+        }
+    },
+    {
+        $unwind: "$threshold"
+    },
+    {
+        $addFields: {
+            isAlert: {
+                $or: [
+                    { $gt: ["$temp_c", "$threshold.max_temp"] },
+                    { $gt: ["$humidity", "$threshold.max_humidity"] }
+                ]
+            }
+        }
+    },
+    {
+        $facet: {
+
+            total_readings_per_machine: [
+                {
+                    $group: {
+                        _id: "$sensor_id",
+                        total_readings: { $sum: 1 }
+                    }
+                }
+            ],
+
+            alert_readings_per_machine: [
+                {
+                    $match: {
+                        isAlert: true
+                    }
+                },
+                {
+                    $group: {
+                        _id: "$sensor_id",
+                        total_alerts: { $sum: 1 }
+                    }
+                }
+            ]
+
+        }
+    }
+])

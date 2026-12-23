@@ -1,18 +1,34 @@
+import { getToken } from "./services/auth-storage.js";
+
 const API_BASE = "https://fakestoreapi.com";
 
-async function request(path, options = {}) {
+export async function request(path, options = {}) {
+  const { requiresAuth = false, headers: customHeaders = {}, ...fetchOptions } = options;
+  const headers = {
+    "Content-Type": "application/json",
+    ...customHeaders
+  };
+
+  if (requiresAuth) {
+    const token = getToken();
+    if (!token) throw new Error("Please sign in to continue.");
+    headers.Authorization = `Bearer ${token}`;
+  }
+
   let response;
   try {
     response = await fetch(`${API_BASE}${path}`, {
-      headers: { "Content-Type": "application/json", ...options.headers },
-      ...options
+      ...fetchOptions,
+      headers
     });
-  } catch (error) {
+  } catch {
     throw new Error("Unable to reach the store API. Check your connection and try again.");
   }
 
   if (!response.ok) {
-    throw new Error(`The store API returned an error (${response.status}). Please try again.`);
+    const error = new Error("The store API request failed.");
+    error.status = response.status;
+    throw error;
   }
   return response.json();
 }

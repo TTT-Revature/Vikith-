@@ -1,5 +1,5 @@
 import { getCartCount, CART_UPDATED } from "./cart.js";
-import { USD_TO_INR } from "./currency.js";
+import { clearSession, getSession } from "./services/auth-storage.js";
 
 const root = document.body.dataset.root || ".";
 const header = document.querySelector("#site-header");
@@ -17,7 +17,7 @@ if (header) {
           <input class="form-control" type="search" name="search" placeholder="Search products…" aria-label="Search products">
         </form>
         <div class="nav-actions">
-          <a class="account-link" href="${root}/pages/login.html">Sign in</a>
+          <a class="account-link" data-auth-link data-signed-out-label="Sign in" href="${root}/pages/login.html">Sign in</a>
           <a class="cart-link" href="${root}/pages/cart.html" aria-label="Shopping cart">
             <span class="cart-icon" aria-hidden="true">♧</span><span>Cart</span><span class="cart-count" data-cart-count>${getCartCount()}</span>
           </a>
@@ -25,7 +25,7 @@ if (header) {
         <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation menu">☰</button>
         <nav class="nav-mobile-panel" aria-label="Mobile navigation">
           <a href="${root}/index.html">Home</a><a href="${root}/pages/products.html">Shop all products</a>
-          <a href="${root}/pages/login.html">Sign in or create account</a>
+          <a data-auth-link data-signed-out-label="Sign in or create account" href="${root}/pages/login.html">Sign in or create account</a>
         </nav>
       </div>
     </header>`;
@@ -39,12 +39,32 @@ if (header) {
   });
 }
 
+const updateAuthLinks = () => {
+  const session = getSession();
+  document.querySelectorAll("[data-auth-link]").forEach((link) => {
+    link.textContent = session ? "Sign out" : link.dataset.signedOutLabel;
+    link.href = session ? "#" : `${root}/pages/login.html`;
+  });
+};
+
+document.querySelectorAll("[data-auth-link]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (!getSession()) return;
+
+    event.preventDefault();
+    clearSession();
+    updateAuthLinks();
+    window.location.href = `${root}/pages/login.html`;
+  });
+});
+updateAuthLinks();
+
 if (footer) {
   footer.innerHTML = `
     <footer class="site-footer"><div class="container footer-inner">
       <a class="footer-brand" href="${root}/index.html">shoply</a>
       <p>Good finds. Good days. &copy; ${new Date().getFullYear()} Shoply</p>
-      <p>Product data by Fake Store API · USD converted at a demo rate of ₹${USD_TO_INR} per $1</p>
+      <p>Product data by Fake Store API </p>
     </div></footer>`;
 }
 
@@ -53,3 +73,4 @@ const updateCount = () => {
 };
 window.addEventListener(CART_UPDATED, updateCount);
 window.addEventListener("storage", updateCount);
+window.addEventListener("storage", updateAuthLinks);

@@ -1,4 +1,4 @@
-import { getCart, updateQuantity, removeFromCart } from "./cart.js";
+import { getCart, getCartTotal, updateQuantity, removeFromCart, CART_UPDATED } from "./cart.js";
 import { formatINR } from "./currency.js";
 import "./common.js";
 
@@ -39,7 +39,7 @@ const renderCart = () => {
     list.append(row);
   });
 
-  const total = items.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
+  const total = getCartTotal();
   const summary = document.createElement("aside");
   summary.className = "cart-summary";
   summary.innerHTML = `
@@ -56,5 +56,5 @@ const renderCart = () => {
   container.append(layout);
 };
 
-window.addEventListener("shoply:cart-updated", renderCart);
+window.addEventListener(CART_UPDATED, renderCart);
 renderCart();

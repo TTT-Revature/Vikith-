@@ -13,17 +13,48 @@
   <div id="site-header"></div>
   <main class="container auth-page">
     <section class="auth-card">
-      <p class="eyebrow">Join the club</p><h1>Create an account</h1>
+      <p class="eyebrow">Join the club</p>
+      <h1>Create an account</h1>
       <p class="muted-copy">Registration is stored in this browser for this learning demo. It is not a production account service.</p>
       <form id="register-form" novalidate>
         <label class="form-label" for="new-username">Username</label>
-        <input class="form-control mb-3" id="new-username" name="username" autocomplete="username" required minlength="3">
+        <input
+          class="form-control mb-3"
+          id="new-username"
+          name="username"
+          autocomplete="username"
+          required
+          minlength="3"
+        >
         <label class="form-label" for="new-email">Email address</label>
-        <input class="form-control mb-3" id="new-email" name="email" type="email" autocomplete="email" required>
+        <input
+          class="form-control mb-3"
+          id="new-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+        >
         <label class="form-label" for="new-password">Password</label>
-        <input class="form-control mb-3" id="new-password" name="password" type="password" autocomplete="new-password" required minlength="8">
+        <input
+          class="form-control mb-3"
+          id="new-password"
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          required
+          minlength="8"
+        >
         <label class="form-label" for="confirm-password">Confirm password</label>
-        <input class="form-control mb-3" id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required minlength="8">
+        <input
+          class="form-control mb-3"
+          id="confirm-password"
+          name="confirmPassword"
+          type="password"
+          autocomplete="new-password"
+          required
+          minlength="8"
+        >
         <div id="auth-message" class="form-message" role="status" aria-live="polite"></div>
         <button id="register-button" class="btn btn-primary w-100 mt-2" type="submit">Create account</button>
       </form>
